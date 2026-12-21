@@ -1,20 +1,16 @@
--- Joins
-
--- joins allow you to combine 2 tables together (or more) if they have a common column.
+-- Joins: joins allow you to combine 2 tables together (or more) if they have a common column.
 -- doesn't mean they need the same column name, but the data in it are the same and can be used to join the tables together
--- there are several joins we will look at today, inner joins, outer joins, and self joins
 
 
--- here are the first 2 tables - let's see what columns and data in the rows we have in common that we can join on
 SELECT *
 FROM employee_demographics;
 
 SELECT *
 FROM employee_salary;
 
--- let's start with an inner join -- inner joins return rows that are the same in both columns
-
+#INNER JOINS: inner joins return rows that are the same in both columns
 -- since we have the same columns we need to specify which table they're coming from
+
 SELECT *
 FROM employee_demographics
 JOIN employee_salary
@@ -88,9 +84,6 @@ JOIN employee_salary emp2
 
 
 
-
-
-
 -- Joining multiple tables
 
 -- now we have on other table we can join - let's take a look at it
@@ -114,15 +107,5 @@ INNER JOIN employee_salary sal
 	ON dem.employee_id = sal.employee_id
 LEFT JOIN parks_departments dept
 	ON dept.department_id = sal.dept_id;
-
-
-
-
-
-
-
-
-
-
 
 
