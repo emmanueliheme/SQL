@@ -1,15 +1,15 @@
--- Selecting all columns
+#Selecting all columns
 
 SELECT * 
 FROM parks_and_recreation.employee_demographics;
 
 
--- Selecting a specific column
+#Selecting a specific column
  
 SELECT first_name
 FROM employee_demographics;
 
--- Selecting Multiple Columns
+#Selecting Multiple Columns
  
 SELECT first_name, last_name
 FROM employee_demographics;
