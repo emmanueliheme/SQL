@@ -1,7 +1,4 @@
-#WHERE Clause:
-#-------------
-#The WHERE clause is used to filter records (rows of data)
-
+#WHERE Clause: The WHERE clause is used to filter records (rows of data)
 #It extract only those records that fulfill a specified condition.
 
 
