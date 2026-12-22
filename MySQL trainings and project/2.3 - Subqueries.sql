@@ -42,7 +42,7 @@ FROM (SELECT gender, MIN(age), MAX(age), COUNT(age),AVG(age)
 FROM employee_demographics
 GROUP BY gender) 
 ;
--- now this doesn't work because we get an error saying we have to name it
+-- you will get an error if you don't name it
 
 SELECT gender, AVG(Min_age)
 FROM (SELECT gender, MIN(age) Min_age, MAX(age) Max_age, COUNT(age) Count_age ,AVG(age) Avg_age
