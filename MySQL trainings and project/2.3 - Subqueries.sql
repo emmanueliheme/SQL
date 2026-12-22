@@ -1,22 +1,8 @@
-# Subqueries
+# Subqueries: So subqueries are queries within queries. Let's see how this looks.
 
-#So subqueries are queries within queries. Let's see how this looks.
-
-SELECT *
-FROM employee_demographics;
-
-
-#Now let's say we wanted to look at employees who actually work in the Parks and Rec Department, we could join tables together or we could use a subquery
+#Now let's say we wanted to look at employees who actually work in the Parks and Rec Department, 
+#we could join tables together or we could use a subquery.
 #We can do that like this:
-
-SELECT *
-FROM employee_demographics
-WHERE employee_id IN 
-			(SELECT employee_id
-				FROM employee_salary
-                WHERE dept_id = 1);
-                
-#So we are using that subquery in the where statement and if we just highlight the subwuery and run it it's basically a list we are selecting from in the outer query
 
 SELECT *
 FROM employee_demographics
@@ -27,7 +13,7 @@ WHERE employee_id IN
 
 # now if we try to have more than 1 column in the subquery we get an error saying the operand should contain 1 column only 
 
-#We can also use subqueries in the select and the from statements - let's see how we can do this
+#We can also use subqueries in the select and the from statements.
 
 -- Let's say we want to look at the salaries and compare them to the average salary
 
@@ -64,30 +50,3 @@ FROM employee_demographics
 GROUP BY gender) AS Agg_Table
 GROUP BY gender
 ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
