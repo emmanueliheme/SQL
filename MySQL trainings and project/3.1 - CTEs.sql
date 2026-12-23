@@ -70,6 +70,9 @@ SELECT gender, ROUND(AVG(sum_salary/count_salary),2)
 FROM CTE_Example
 GROUP BY gender;
 
+
+
+
 # Another way to write the rename columns in a CTE
 
 WITH CTE_Example2 AS 
