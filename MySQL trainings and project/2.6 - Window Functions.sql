@@ -1,11 +1,5 @@
--- Window Functions
-
--- windows functions are really powerful and are somewhat like a group by - except they don't roll everything up into 1 row when grouping. 
+-- Window Functions: Somewhat like a group by - except they don't roll everything up into 1 row when grouping. 
 -- windows functions allow us to look at a partition or a group, but they each keep their own unique rows in the output
--- we will also look at things like Row Numbers, rank, and dense rank
-
-SELECT * 
-FROM employee_demographics;
 
 -- first let's look at group by
 SELECT gender, ROUND(AVG(salary),1)
@@ -27,7 +21,6 @@ JOIN employee_salary sal
 -- now we can add any columns and it works. We could get this exact same output with a subquery in the select statement, 
 -- but window functions have a lot more functionality, let's take a look
 
-
 -- if we use partition it's kind of like the group by except it doesn't roll up - it just partitions or breaks based on a column when doing the calculation
 
 SELECT dem.employee_id, dem.first_name, gender, salary,
@@ -48,7 +41,7 @@ JOIN employee_salary sal
 ;
 
 
--- Let's look at row_number rank and dense rank now
+-- Row_number Rank and Dense Rank
 
 
 SELECT dem.employee_id, dem.first_name, gender, salary,
@@ -87,17 +80,6 @@ FROM employee_demographics dem
 JOIN employee_salary sal
 	ON dem.employee_id = sal.employee_id
 ;
-
-
-
-
-
-
-
-
-
-
-
 
 
 
