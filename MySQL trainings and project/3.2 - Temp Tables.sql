@@ -1,5 +1,4 @@
--- Using Temporary Tables
--- Temporary tables are tables that are only visible to the session that created them. 
+-- Temporary Tables: Temporary tables are tables that are only visible to the session that created them. 
 -- They can be used to store intermediate results for complex queries or to manipulate data before inserting it into a permanent table.
 
 -- There's 2 ways to create temp tables:
@@ -11,13 +10,11 @@ last_name varchar(50),
 favorite_movie varchar(100)
 );
 
--- if we execute this it gets created and we can actualyl query it.
 
 SELECT *
 FROM temp_table;
--- notice that if we refresh out tables it isn't there. It isn't an actual table. It's just a table in memory.
+--  if we refresh out tables it isn't there. It isn't an actual table. It's just a table in memory.
 
--- now obviously it's balnk so we would need to insert data into it like this:
 
 INSERT INTO temp_table
 VALUES ('Alex','Freberg','Lord of the Rings: The Twin Towers');
@@ -29,6 +26,7 @@ FROM temp_table;
 -- the second way is much faster and my preferred method
 -- 2. Build it by inserting data into it - easier and faster
 
+
 CREATE TEMPORARY TABLE salary_over_50k
 SELECT *
 FROM employee_salary
@@ -36,76 +34,14 @@ WHERE salary > 50000;
 
 -- if we run this query we get our output
 SELECT *
-FROM temp_table_2;
+FROM salary_over_50k;
 
--- this is the primary way I've used temp tables especially if I'm just querying data and have some complex data I want to put into boxes or these temp tables to use later
--- it helps me kind of categorize and separate it out
 
--- In the next lesson we will look at the Temp Tables vs CTEs
+--Three important things to remember
 
+-- A. Temporary tables are session-specific.
+-- They exist only while your current MySQL session remains active. Once the session ends, MySQL automatically removes them.
+-- B. Temporary tables cannot be accessed from another session.
+-- C. You cannot create another temporary table with the same name in the same session without first dropping the existing one.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+DROP TEMPORARY TABLE salary_over_50k;
