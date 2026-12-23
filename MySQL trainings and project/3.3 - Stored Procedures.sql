@@ -1,4 +1,4 @@
--- So let's look at how we can create a stored procedure
+-- Creating a stored procedure
 
 -- First let's just write a super simple query
 SELECT *
@@ -19,7 +19,6 @@ WHERE salary >= 60000;
 -- If we want to call it and use it we can call it by saying:
 CALL large_salaries();
 
--- as you can see it ran the query inside the stored procedure we created
 
 
 -- Now how we have written is not actually best practice.alter
@@ -37,8 +36,8 @@ WHERE salary >= 50000;
 
 -- Best practice is to use a delimiter and a Begin and End to really control what's in the stored procedure
 -- let's see how we can do this.
--- the delimiter is what separates the queries by default, we can change this to something like two $$
--- in my career this is what I've seen a lot of people who work in SQL use so I've picked it up as well
+-- the delimiter is what separates the queries by default, we can change this to something like two $$ (mostly used)
+
 
 -- When we change this delimiter it now reads in everything as one whole unit or query instead of stopping
 -- after the first semi colon
@@ -61,7 +60,6 @@ DELIMITER ;
 CALL large_salaries2();
 
 -- as you can see we have 2 outputs which are the 2 queries we had in our stored procedure
-
 
 
 -- we can also create a stored procedure by right clicking on Stored Procedures and creating one:
@@ -95,9 +93,6 @@ CALL large_order_totals3();
 -- we get our results
 
 
-
--- -------------------------------------------------------------------------
-
 -- we can also add parameters
 USE `parks_and_recreation`;
 DROP procedure IF EXISTS `large_salaries3`;
@@ -116,32 +111,6 @@ DELIMITER ;
 
 
 CALL large_salaries3(1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
