@@ -1,13 +1,9 @@
-#Now let's look at string functions. These help us change and look at strings differently.
-
-SELECT * 
-FROM bakery.customers;
-
+#String Functions: help us change and look at strings differently.
 
 #Length will give us the length of each value
 SELECT LENGTH('sky');
 
-#Now we can see the length of each name
+#To view the length of each name
 SELECT first_name, LENGTH(first_name) 
 FROM employee_demographics;
 
@@ -23,7 +19,7 @@ SELECT LOWER('sky');
 SELECT first_name, LOWER(first_name) 
 FROM employee_demographics;
 
-#Now if you have values that have white space on the front or end, we can get rid of that white space using TRIM
+#TRIM removes white space on the front or end except the middle
 SELECT TRIM('sky'   );
 
 #Now if we have white space in the middle it doesn't work
@@ -37,7 +33,7 @@ SELECT LTRIM('     I love SQL');
 SELECT RTRIM('I love SQL    ');
 
 
-#Now we have Left. Left is going to allow us to take a certain amount of strings from the left hand side.
+#LEFT - is going to allow us to take a certain amount of strings from the left hand side.
 SELECT LEFT('Alexander', 4);
 
 SELECT first_name, LEFT(first_name,4) 
@@ -49,7 +45,7 @@ SELECT RIGHT('Alexander', 6);
 SELECT first_name, RIGHT(first_name,4) 
 FROM employee_demographics;
 
-#Now let's look at substring, this one I personally love and use a lot.
+
 #Substring allows you to specify a starting point and how many characters you want so you can take characters from anywhere in the string. 
 SELECT SUBSTRING('Alexander', 2, 3);
 
@@ -77,10 +73,10 @@ FROM employee_demographics;
 SELECT first_name, LOCATE('Mic',first_name) 
 FROM employee_demographics;
 
-#Now let's look at concatenate - it will combine the strings together
-SELECT CONCAT('Alex', 'Freberg');
+#Concatenate - combines the strings together
+SELECT CONCAT('Nuel', 'Goodings');
 
-#Here we can combine the first and the last name columns together
+#combine the first and the last name columns together
 SELECT CONCAT(first_name, ' ', last_name) AS full_name
 FROM employee_demographics;
 
