@@ -30,7 +30,6 @@ SELECT * FROM world_layoffs.layoffs;
 # First let's check for duplicates
 
 
-
 SELECT *
 FROM world_layoffs.layoffs_staging
 ;
@@ -54,8 +53,10 @@ FROM (
 ) duplicates
 WHERE 
 	row_num > 1;
+	
     
 -- let's just look at oda to confirm
+	
 SELECT *
 FROM world_layoffs.layoffs_staging
 WHERE company = 'Oda'
