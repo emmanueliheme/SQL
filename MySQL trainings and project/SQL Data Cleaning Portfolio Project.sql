@@ -27,7 +27,7 @@ SELECT * FROM world_layoffs.layoffs;
 
 -- 1. Remove Duplicates
 
-# First let's check for duplicates
+# check for duplicates
 
 
 SELECT *
@@ -55,13 +55,14 @@ WHERE
 	row_num > 1;
 	
     
--- let's just look at oda to confirm
+-- investigate more using a particular company for example "oda" to confirm
 	
 SELECT *
 FROM world_layoffs.layoffs_staging
 WHERE company = 'Oda'
 ;
--- it looks like these are all legitimate entries and shouldn't be deleted. We need to really look at every single row to be accurate
+-- the entries for the company "oda" seem to be legitimate entries and shouldn't be deleted. 
+-- We need to really look at every single row to be accurate
 
 -- these are our real duplicates 
 SELECT *
@@ -108,6 +109,7 @@ WHERE (company, location, industry, total_laid_off, percentage_laid_off, `date`,
 	SELECT company, location, industry, total_laid_off, percentage_laid_off, `date`, stage, country, funds_raised_millions, row_num
 	FROM DELETE_CTE
 ) AND row_num > 1;
+
 
 -- one solution, which I think is a good one. Is to create a new column and add those row numbers in. Then delete where row numbers are over 2, then delete that column
 -- so let's do it!!
@@ -166,9 +168,6 @@ WHERE row_num >= 2;
 
 
 
-
-
-
 -- 2. Standardize Data
 
 SELECT * 
@@ -185,7 +184,7 @@ WHERE industry IS NULL
 OR industry = ''
 ORDER BY industry;
 
--- let's take a look at these
+-- ----------------------------------
 SELECT *
 FROM world_layoffs.layoffs_staging2
 WHERE company LIKE 'Bally%';
@@ -320,37 +319,3 @@ DROP COLUMN row_num;
 
 SELECT * 
 FROM world_layoffs.layoffs_staging2;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
